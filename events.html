@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Dadi Institute of Engineering and Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2345;
+    --steel:#134074;
+    --paper:#EEF4ED;
+    --paper-dim:#E2E9DE;
+    --brass:#C68B59;
+    --red:#E53935;
+    --red-dim:#FBEAEA;
+    --slate:#2C3333;
+    --line: rgba(11,35,69,0.16);
+    --line-strong: rgba(11,35,69,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--slate); font-family:'Inter',sans-serif; line-height:1.55;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; color:var(--ink); font-weight:700; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* Header (matches main site) */
+  header{position:sticky; top:0; z-index:200; background:rgba(238,244,237,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; flex-shrink:0;}
+  .brand-text{font-family:'Space Grotesk'; font-weight:700; font-size:17px; color:var(--ink); line-height:1.1;}
+  .brand-text span{display:block; font-family:'JetBrains Mono'; font-weight:400; font-size:10px; letter-spacing:0.1em; color:var(--steel); text-transform:uppercase; margin-top:2px;}
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{font-size:14px; font-weight:500; color:var(--ink); position:relative; padding:4px 0;}
+  nav a.active{color:var(--red);}
+  nav a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--red); transition:width .25s ease;}
+  nav a:hover::after{width:100%;}
+  .nav-cta{background:var(--ink); color:var(--paper); padding:10px 20px; font-size:13px; font-weight:600; border-radius:2px;}
+  .nav-cta:hover{background:var(--steel);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none;}
+  .menu-toggle span{width:22px; height:2px; background:var(--ink);}
+
+  /* Page hero */
+  .page-hero{padding:80px 32px 50px; position:relative; overflow:hidden;}
+  .page-hero::before{content:""; position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size:40px 40px; opacity:.6;}
+  .page-hero .inner{position:relative; max-width:720px;}
+  .eyebrow{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); font-weight:500; display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--red);}
+  .page-hero h1{font-size:clamp(34px,5vw,52px); line-height:1.05; margin-bottom:18px;}
+  .page-hero p{font-size:16px; max-width:520px; color:var(--slate);}
+
+  .search-bar{position:relative; max-width:640px; margin-top:32px;}
+  .search-bar input{width:100%; padding:16px 20px 16px 48px; border:1px solid var(--line-strong); background:#fff; font-family:'Inter'; font-size:15px; border-radius:2px; color:var(--ink);}
+  .search-bar input:focus{outline:2px solid var(--red); outline-offset:1px;}
+  .search-bar svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); width:18px; height:18px; stroke:var(--steel);}
+
+  /* Category cards */
+  section{padding:70px 32px;}
+  .section-tag{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); margin-bottom:14px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,34px); margin-bottom:14px;}
+  .section-head p{max-width:560px; color:var(--slate); margin-bottom:44px;}
+
+  .cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .cat-card{position:relative; text-align:left; background:#fff; border:1px solid var(--line-strong); padding:28px 24px; border-radius:3px; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;}
+  .cat-card:hover, .cat-card:focus-visible{transform:translateY(-4px); box-shadow:0 14px 30px rgba(11,35,69,0.12); border-color:var(--red);}
+  .cat-card.active{border-color:var(--red); box-shadow:0 0 0 1px var(--red) inset;}
+  .cat-icon{width:44px; height:44px; border-radius:2px; background:var(--red-dim); display:flex; align-items:center; justify-content:center; margin-bottom:20px;}
+  .cat-icon svg{width:22px; height:22px; stroke:var(--red);}
+  .cat-card h3{font-size:18px; margin-bottom:8px;}
+  .cat-card p{font-size:13.5px; color:var(--slate); margin-bottom:18px; min-height:56px;}
+  .cat-meta{display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono'; font-size:11px; color:var(--steel); border-top:1px dashed var(--line-strong); padding-top:14px;}
+  .cat-count{background:var(--ink); color:#fff; padding:2px 8px; border-radius:20px; font-size:10.5px;}
+
+  /* Filter chips */
+  .filters{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:36px;}
+  .chip{font-family:'JetBrains Mono'; font-size:12px; padding:9px 16px; border:1px solid var(--line-strong); border-radius:20px; background:#fff; color:var(--ink); transition:.2s;}
+  .chip:hover{border-color:var(--red);}
+  .chip.active{background:var(--ink); border-color:var(--ink); color:#fff;}
+  .filters select{margin-left:auto; font-family:'JetBrains Mono'; font-size:12px; padding:9px 14px; border:1px solid var(--line-strong); border-radius:20px; background:#fff; color:var(--ink);}
+  .results-count{font-family:'JetBrains Mono'; font-size:12px; color:var(--steel); margin-bottom:20px;}
+
+  /* Event gallery grid */
+  .event-grid{column-count:3; column-gap:20px;}
+  .event-card{break-inside:avoid; margin-bottom:20px; background:#fff; border:1px solid var(--line-strong); border-radius:3px; overflow:hidden; cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; opacity:0; transform:translateY(12px);}
+  .event-card.show{animation:cardIn .45s ease forwards;}
+  @keyframes cardIn{to{opacity:1; transform:translateY(0);}}
+  .event-card:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(11,35,69,0.14);}
+  .event-cover{aspect-ratio:4/3; position:relative; display:flex; align-items:center; justify-content:center; color:#fff; overflow:hidden;}
+  .event-cover::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px); background-size:18px 18px;}
+  .event-cover span{position:relative; font-family:'Space Grotesk'; font-weight:700; font-size:15px; text-align:center; padding:0 16px; line-height:1.3;}
+  .event-badge{position:absolute; top:10px; left:10px; background:rgba(255,255,255,0.92); color:var(--ink); font-family:'JetBrains Mono'; font-size:10px; padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:0.06em; z-index:2;}
+  .event-body{padding:18px 18px 20px;}
+  .event-date{font-family:'JetBrains Mono'; font-size:11px; color:var(--red); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.05em;}
+  .event-card h4{font-size:15.5px; margin-bottom:8px; line-height:1.3;}
+  .event-card p{font-size:13px; color:var(--slate); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .no-results{text-align:center; padding:70px 20px; color:var(--steel); font-family:'JetBrains Mono'; font-size:13px; display:none;}
+
+  /* Modal / lightbox */
+  .modal-overlay{position:fixed; inset:0; background:rgba(11,35,69,0.55); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:1000; padding:24px;}
+  .modal-overlay.open{display:flex;}
+  .modal{background:#fff; max-width:560px; width:100%; border-radius:4px; overflow:hidden; max-height:88vh; display:flex; flex-direction:column;}
+  .modal-cover{aspect-ratio:16/9; position:relative; display:flex; align-items:center; justify-content:center; color:#fff;}
+  .modal-cover span{font-family:'Space Grotesk'; font-weight:700; font-size:22px; text-align:center; padding:0 30px;}
+  .modal-close{position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.9); border:none; display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--ink); z-index:3;}
+  .modal-content{padding:26px 28px 30px; overflow-y:auto;}
+  .modal-tag{font-family:'JetBrains Mono'; font-size:11px; color:var(--red); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;}
+  .modal-content h3{font-size:22px; margin-bottom:10px;}
+  .modal-date{font-family:'JetBrains Mono'; font-size:12.5px; color:var(--steel); margin-bottom:16px;}
+  .modal-content p{font-size:14.5px; color:var(--slate);}
+
+  footer{padding:50px 32px 26px; background:var(--paper-dim); border-top:1px solid var(--line); text-align:center;}
+  footer p{font-family:'JetBrains Mono'; font-size:11px; color:var(--steel);}
+
+  @media (max-width:900px){
+    .cat-grid{grid-template-columns:1fr 1fr;}
+    .event-grid{column-count:2;}
+  }
+  @media (max-width:640px){
+    nav ul{display:none;}
+    .menu-toggle{display:flex;}
+    .nav-cta{display:none;}
+    .cat-grid{grid-template-columns:1fr;}
+    .event-grid{column-count:1;}
+    .filters select{margin-left:0;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{animation:none !important; transition:none !important;} }
+  :focus-visible{outline:2px solid var(--red); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="engineering-college.html">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none">
+        <rect x="1" y="1" width="32" height="32" stroke="#0B2345" stroke-width="1.5"/>
+        <path d="M8 24V10L17 16L26 10V24" stroke="#E53935" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">DIET<span>Dadi Institute of Engineering and Technology</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="engineering-college.html#departments">Departments</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="engineering-college.html#admissions">Admissions</a></li>
+        <li><a href="engineering-college.html#testimonials">Testimonials</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="engineering-college.html#admissions" class="nav-cta">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="inner">
+    <div class="eyebrow">Campus Life</div>
+    <h1>Events at DIET</h1>
+    <p>From international conferences to blood donation camps — everything happening across our six departments and student chapters, in one place.</p>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search events — e.g. Robocoupler, IEEE, Annual Day">
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">/ Event Categories</div>
+      <h2>Pick a category to explore.</h2>
+      <p>Seven areas of campus activity, each with its own rhythm across the academic year.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section id="eventsSection">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">/ Event Gallery</div>
+      <h2 id="galleryTitle">All events</h2>
+      <p id="galleryDesc">Browse everything, or narrow it down with the filters below.</p>
+    </div>
+    <div class="filters" id="chipRow"></div>
+    <div class="results-count" id="resultsCount"></div>
+    <div class="event-grid" id="eventGrid"></div>
+    <div class="no-results" id="noResults">NO EVENTS MATCH — try clearing your search or filters.</div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Dadi Institute of Engineering and Technology — Events page for educational demo purposes. Cover art shown is placeholder styling; swap in real event photography anytime.</p>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-cover" id="modalCover">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <span id="modalCoverText"></span>
+    </div>
+    <div class="modal-content">
+      <div class="modal-tag" id="modalTag"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-date" id="modalDate"></div>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Data ---------- */
+const categories = [
+  { id:'technical', label:'Technical Events', color:'#134074',
+    desc:"Conferences, coding contests, and hands-on workshops that build engineering and innovation skills.",
+    icon:'<path d="M9.5 3 5 8l4.5 5M14.5 3 19 8l-4.5 5M12 3v18" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id:'professional', label:'Professional Body Events', color:'#0B2345',
+    desc:"Activities run by IEEE, CSI, ACM, IETE, ISTE, IEI, IIC and IET student chapters throughout the year.",
+    icon:'<circle cx="12" cy="8" r="3"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke-linecap="round"/>' },
+  { id:'cultural', label:'Cultural Festivals', color:'#C68B59',
+    desc:"Annual celebrations, festivals, and student traditions that mark the campus calendar.",
+    icon:'<path d="M12 3v4M5 8l2 2M19 8l-2 2M4 15h16M6 15c0 4 3 6 6 6s6-2 6-6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id:'nss', label:'NSS & Social Service', color:'#2E7D32',
+    desc:"Community service, health camps, and awareness drives led by the NSS unit.",
+    icon:'<path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id:'career', label:'Training & Career Development', color:'#E53935',
+    desc:"Employability training, mock interviews, and placement-focused programs.",
+    icon:'<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke-linecap="round"/>' },
+  { id:'industrial', label:'Industrial Visits', color:'#455A64',
+    desc:"On-site visits to ISRO, steel plants, naval facilities, and manufacturing labs.",
+    icon:'<path d="M3 21h18M5 21V10l5-4v15M14 21V7l5 3v11M9 13h1M9 17h1" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { id:'fdp', label:'Faculty Development Programmes', color:'#5E35B1',
+    desc:"Programs that strengthen teaching quality, research, and pedagogy among faculty.",
+    icon:'<path d="M12 3 2 8l10 5 10-5-10-5zM2 8v8M22 8v8M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" stroke-linecap="round" stroke-linejoin="round"/>' },
+];
+
+const events = [
+  // Technical
+  {t:"IC-PINAKA International Conference", c:'technical', d:'2025-11-14', desc:'A flagship international conference bringing researchers and industry experts together to present emerging engineering work.'},
+  {t:"Tech Quest", c:'technical', d:'2025-09-20', desc:'A cross-department technical quiz testing fundamentals and current innovation across engineering fields.'},
+  {t:"Tech Talk", c:'technical', d:'2025-10-03', desc:'A recurring speaker series featuring faculty and alumni discussing emerging technologies.'},
+  {t:"Brain Wave Coding Competition", c:'technical', d:'2025-09-27', desc:'A timed coding contest for problem-solving and algorithmic thinking across all years.'},
+  {t:"Robocoupler Competition", c:'technical', d:'2026-01-16', desc:'A robotics build-and-battle event where student teams design and pilot custom robots.'},
+  {t:"DevOps Workshop", c:'technical', d:'2025-10-18', desc:'Hands-on session covering CI/CD pipelines, containers, and deployment automation.'},
+  {t:"PCB Design Workshop", c:'technical', d:'2025-11-02', desc:'A practical workshop on schematic capture, layout, and fabrication of printed circuit boards.'},
+  {t:"Quantum Computing Workshop", c:'technical', d:'2026-02-06', desc:'An introductory workshop on qubits, quantum gates, and near-term quantum applications.'},
+  {t:"Generative AI Workshop", c:'technical', d:'2026-01-24', desc:'A hands-on session on large language models, prompting, and building small AI-powered tools.'},
+  {t:"Design Thinking Workshop", c:'technical', d:'2025-08-29', desc:'A workshop introducing human-centered design methods for engineering problem-solving.'},
+  {t:"Resume Building Session", c:'technical', d:'2025-12-05', desc:'A practical session on writing resumes tailored for engineering internships and placements.'},
+  {t:"Entrepreneurship & Startups Seminar", c:'technical', d:'2026-02-20', desc:'A seminar on early-stage venture building, featuring founders and incubation cell mentors.'},
+  {t:"National Conference on Trends in Computing Technology", c:'technical', d:'2026-03-06', desc:'A national-level conference showcasing student and faculty research in computing.'},
+  {t:"Engineers Day Technical Events", c:'technical', d:'2025-09-15', desc:'A day of technical competitions and exhibits celebrating National Engineers Day.'},
+  {t:"Research Paper Writing Seminar", c:'technical', d:'2025-12-12', desc:'Guidance on structuring, writing, and submitting research papers to journals and conferences.'},
+
+  // Professional Body
+  {t:"IEEE Day Celebrations", c:'professional', d:'2025-10-07', desc:'Campus-wide celebration marking IEEE Day with talks and student showcases.'},
+  {t:"IEEE CS Chapter Inauguration", c:'professional', d:'2025-08-22', desc:'Formal launch of the IEEE Computer Society student chapter on campus.'},
+  {t:"ACM Idea Sharing", c:'professional', d:'2025-09-10', desc:'An open forum where students pitch early-stage technical and product ideas.'},
+  {t:"ACM Group Discussion", c:'professional', d:'2025-09-24', desc:'A structured group discussion event to build communication and argumentation skills.'},
+  {t:"CSI Tech Quest", c:'professional', d:'2025-10-15', desc:'A CSI chapter quiz on computing fundamentals and current technology trends.'},
+  {t:"CSI Brain Wave", c:'professional', d:'2025-11-05', desc:'A CSI-run coding challenge focused on algorithmic problem-solving.'},
+  {t:"CSI Resume Building", c:'professional', d:'2025-12-08', desc:'A CSI-organized session on building placement-ready resumes and portfolios.'},
+  {t:"CSI Entrepreneurship Seminar", c:'professional', d:'2026-01-30', desc:'A seminar exploring the startup journey, hosted by the CSI student chapter.'},
+  {t:"CSI Industrial Visit", c:'professional', d:'2026-02-12', desc:'A CSI-organized visit to a technology company to observe real-world engineering practice.'},
+  {t:"ACM Industrial Visit", c:'professional', d:'2026-02-19', desc:'An ACM chapter visit to an industry facility to connect classroom learning with practice.'},
+  {t:"Professional Expert Talks", c:'professional', d:'2025-11-21', desc:'A recurring talk series with practicing engineers from partner organizations.'},
+  {t:"Coding Competitions", c:'professional', d:'2025-10-25', desc:'Chapter-run competitive programming rounds open to all engineering years.'},
+  {t:"Technical Workshops", c:'professional', d:'2026-01-09', desc:'Skill-building workshops organized jointly by the professional body chapters.'},
+
+  // Cultural
+  {t:"Vibrant Annual Day", c:'cultural', d:'2026-02-27', desc:'The institute\u2019s flagship annual cultural celebration with performances and awards.'},
+  {t:"Graduation Day", c:'cultural', d:'2026-05-15', desc:'A formal ceremony marking the graduation of the outgoing batch.'},
+  {t:"Freshers Orientation", c:'cultural', d:'2025-08-04', desc:'A welcome program introducing new students to campus life and academics.'},
+  {t:"Teachers Day", c:'cultural', d:'2025-09-05', desc:'A student-led celebration honoring faculty contributions.'},
+  {t:"Engineers Day", c:'cultural', d:'2025-09-15', desc:'Celebrations marking National Engineers Day with cultural and technical activities.'},
+  {t:"Independence Day", c:'cultural', d:'2025-08-15', desc:'Flag hoisting and cultural program marking India\u2019s Independence Day.'},
+  {t:"Republic Day", c:'cultural', d:'2026-01-26', desc:'Flag hoisting ceremony and cultural events marking Republic Day.'},
+  {t:"Sankranthi Celebrations", c:'cultural', d:'2026-01-14', desc:'A campus harvest-festival celebration with traditional food and games.'},
+  {t:"Dussehra Celebrations", c:'cultural', d:'2025-10-02', desc:'A cultural gathering marking the Dussehra festival.'},
+  {t:"Diwali Celebrations", c:'cultural', d:'2025-10-20', desc:'Campus festivities and decoration marking the festival of lights.'},
+  {t:"Christmas Celebrations", c:'cultural', d:'2025-12-24', desc:'A festive gathering with music and community celebration for Christmas.'},
+  {t:"Vinayaka Chavithi", c:'cultural', d:'2025-08-27', desc:'A traditional campus celebration marking Vinayaka Chavithi.'},
+  {t:"Krishna Ashtami", c:'cultural', d:'2025-08-16', desc:'A cultural observance marking Krishna Janmashtami on campus.'},
+  {t:"Ugadi Celebrations", c:'cultural', d:'2026-03-19', desc:'A New Year celebration marking Ugadi with traditional festivities.'},
+  {t:"National Sports Day", c:'cultural', d:'2025-08-29', desc:'A day of inter-department sporting events and competitions.'},
+  {t:"World Poetry Day", c:'cultural', d:'2026-03-21', desc:'A literary event celebrating poetry through student readings and performances.'},
+  {t:"International Women's Day", c:'cultural', d:'2026-03-08', desc:'A campus program recognizing and celebrating women in engineering.'},
+
+  // NSS & Social
+  {t:"NSS Day", c:'nss', d:'2025-09-24', desc:'Annual observance marking the founding of the National Service Scheme.'},
+  {t:"NSS Special Camp", c:'nss', d:'2026-01-05', desc:'A week-long residential camp focused on community development work.'},
+  {t:"Swachh DIET", c:'nss', d:'2025-10-02', desc:'A campus and community cleanliness drive aligned with Swachh Bharat.'},
+  {t:"Blood Donation Camp", c:'nss', d:'2025-11-08', desc:'A voluntary blood donation drive held in partnership with local hospitals.'},
+  {t:"Road Safety Awareness", c:'nss', d:'2025-12-01', desc:'An awareness campaign promoting safe road practices among students and nearby communities.'},
+  {t:"Thalassemia Awareness Run", c:'nss', d:'2026-02-08', desc:'A campus run raising awareness and support for thalassemia patients.'},
+  {t:"Meditation Day", c:'nss', d:'2025-12-21', desc:'A wellness event promoting mindfulness and mental health awareness.'},
+  {t:"Energy Conservation Awareness", c:'nss', d:'2025-12-14', desc:'A campaign encouraging responsible energy use on and off campus.'},
+  {t:"Constitution Day", c:'nss', d:'2025-11-26', desc:'An observance marking the adoption of the Indian Constitution.'},
+  {t:"Anti-Drug Awareness (SANKALPAM)", c:'nss', d:'2026-01-19', desc:'An awareness campaign against substance abuse under the SANKALPAM initiative.'},
+  {t:"Consumer Awareness Programme", c:'nss', d:'2026-03-15', desc:'A program educating students on consumer rights and responsibilities.'},
+  {t:"Self-Defense Awareness", c:'nss', d:'2025-10-11', desc:'A practical self-defense training session for student safety.'},
+  {t:"Village Adoption Activities", c:'nss', d:'2026-02-14', desc:'Ongoing community development work in an adopted local village.'},
+
+  // Career
+  {t:"Finishing School Program", c:'career', d:'2025-11-17', desc:'An intensive employability program covering technical and soft skills before placements.'},
+  {t:"Employability Skills Training", c:'career', d:'2025-10-06', desc:'Structured training to build workplace-ready communication and problem-solving skills.'},
+  {t:"LinkedIn Premium Session", c:'career', d:'2025-11-24', desc:'A session on building a professional LinkedIn presence for career opportunities.'},
+  {t:"Soft Skills Training", c:'career', d:'2025-09-29', desc:'Training on communication, teamwork, and workplace etiquette.'},
+  {t:"Aptitude Training", c:'career', d:'2025-10-13', desc:'Practice-based training for quantitative and logical aptitude assessments.'},
+  {t:"Mock Interviews", c:'career', d:'2026-01-12', desc:'Simulated interview rounds with feedback to prepare students for placements.'},
+  {t:"Placement Drives", c:'career', d:'2026-02-02', desc:'On-campus recruitment drives conducted with partner companies.'},
+  {t:"Career Guidance Sessions", c:'career', d:'2025-09-08', desc:'One-on-one and group sessions helping students plan their career paths.'},
+  {t:"Toppers Talk", c:'career', d:'2025-12-19', desc:'A talk series featuring high-performing alumni sharing their journeys.'},
+  {t:"Industry Expert Lectures", c:'career', d:'2026-02-23', desc:'Guest lectures from industry professionals on current hiring expectations.'},
+
+  // Industrial Visits
+  {t:"ISRO Space Research Centre Visit", c:'industrial', d:'2025-12-10', desc:'A guided visit to an ISRO facility to observe space research and satellite systems.'},
+  {t:"AMTZ Visit", c:'industrial', d:'2026-01-21', desc:'A visit to the Andhra Pradesh MedTech Zone to study medical device manufacturing.'},
+  {t:"RINL Vizag Steel Plant Visit", c:'industrial', d:'2025-11-15', desc:'An industrial tour of the Vizag Steel Plant covering large-scale production processes.'},
+  {t:"Eastern Naval Command Visit", c:'industrial', d:'2026-02-05', desc:'A visit to the Eastern Naval Command to study naval engineering and operations.'},
+  {t:"Siemens Lab of Excellence Visit", c:'industrial', d:'2025-10-28', desc:'A visit to the Siemens Centre of Excellence to explore automation technologies.'},
+  {t:"JK RMC Plant Visit", c:'industrial', d:'2026-03-02', desc:'An industrial visit to the JK Ready Mix Concrete plant covering civil production processes.'},
+  {t:"NSTL Visit", c:'industrial', d:'2025-12-18', desc:'A visit to the Naval Science & Technological Laboratory to observe defense R&D.'},
+  {t:"Naval Dockyard Visit", c:'industrial', d:'2026-01-28', desc:'A guided tour of the Naval Dockyard covering shipbuilding and maintenance operations.'},
+
+  // FDP
+  {t:"AICTE ATAL FDP", c:'fdp', d:'2025-10-20', desc:'An AICTE ATAL-sponsored faculty development programme on emerging teaching methods.'},
+  {t:"BSNL Industry Automation FDP", c:'fdp', d:'2025-11-10', desc:'A faculty programme on industrial automation conducted with BSNL.'},
+  {t:"Design Thinking FDP", c:'fdp', d:'2026-01-15', desc:'A faculty workshop on applying design thinking to curriculum and project mentoring.'},
+  {t:"Intellectual Property Rights FDP", c:'fdp', d:'2025-12-03', desc:'A programme educating faculty on patents, copyrights, and IP fundamentals.'},
+  {t:"Outcome Based Education Workshop", c:'fdp', d:'2025-09-18', desc:'A workshop on designing and assessing outcome-based curricula.'},
+  {t:"Innovative Pedagogies FDP", c:'fdp', d:'2026-02-16', desc:'A faculty development programme exploring active and blended learning methods.'},
+  {t:"Research Excellence Programme", c:'fdp', d:'2026-03-09', desc:'A programme supporting faculty in research productivity and funded projects.'},
+];
+
+/* ---------- State ---------- */
+let activeCategory = 'all';
+let searchTerm = '';
+let activeYear = 'all';
+
+/* ---------- Helpers ---------- */
+const catById = id => categories.find(c => c.id === id);
+const initials = str => str.split(' ').filter(w => w.length>2 || /[A-Z]/.test(w[0])).slice(0,3).map(w=>w[0]).join('').toUpperCase().slice(0,3);
+const formatDate = iso => new Date(iso+'T00:00:00').toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' });
+const years = [...new Set(events.map(e => e.d.slice(0,4)))].sort();
+
+/* ---------- Render category cards ---------- */
+const catGrid = document.getElementById('catGrid');
+categories.forEach(cat => {
+  const count = events.filter(e => e.c === cat.id).length;
+  const card = document.createElement('button');
+  card.className = 'cat-card';
+  card.setAttribute('data-cat', cat.id);
+  card.innerHTML = `
+    <div class="cat-icon" style="background:${cat.color}1A;"><svg viewBox="0 0 24 24" fill="none" stroke="${cat.color}" stroke-width="1.7">${cat.icon}</svg></div>
+    <h3>${cat.label}</h3>
+    <p>${cat.desc}</p>
+    <div class="cat-meta"><span>View events</span><span class="cat-count">${count}</span></div>
+  `;
+  card.addEventListener('click', () => {
+    activeCategory = (activeCategory === cat.id) ? 'all' : cat.id;
+    syncCatCards();
+    renderChips();
+    renderEvents();
+    document.getElementById('eventsSection').scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  catGrid.appendChild(card);
+});
+
+function syncCatCards(){
+  document.querySelectorAll('.cat-card').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-cat') === activeCategory);
+  });
+}
+
+/* ---------- Filter chips ---------- */
+const chipRow = document.getElementById('chipRow');
+function renderChips(){
+  chipRow.innerHTML = '';
+  const allChip = document.createElement('button');
+  allChip.className = 'chip' + (activeCategory==='all' ? ' active' : '');
+  allChip.textContent = 'All Categories';
+  allChip.addEventListener('click', () => { activeCategory='all'; syncCatCards(); renderChips(); renderEvents(); });
+  chipRow.appendChild(allChip);
+
+  categories.forEach(cat => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (activeCategory===cat.id ? ' active' : '');
+    chip.textContent = cat.label;
+    chip.addEventListener('click', () => { activeCategory = cat.id; syncCatCards(); renderChips(); renderEvents(); });
+    chipRow.appendChild(chip);
+  });
+
+  const yearSelect = document.createElement('select');
+  yearSelect.innerHTML = `<option value="all">All Years</option>` + years.map(y => `<option value="${y}">${y}</option>`).join('');
+  yearSelect.value = activeYear;
+  yearSelect.addEventListener('change', e => { activeYear = e.target.value; renderEvents(); });
+  chipRow.appendChild(yearSelect);
+}
+
+/* ---------- Render events ---------- */
+const eventGrid = document.getElementById('eventGrid');
+const noResults = document.getElementById('noResults');
+const resultsCount = document.getElementById('resultsCount');
+const galleryTitle = document.getElementById('galleryTitle');
+const galleryDesc = document.getElementById('galleryDesc');
+
+function renderEvents(){
+  const term = searchTerm.trim().toLowerCase();
+  const filtered = events.filter(e => {
+    const matchCat = activeCategory === 'all' || e.c === activeCategory;
+    const matchYear = activeYear === 'all' || e.d.slice(0,4) === activeYear;
+    const matchTerm = !term || e.t.toLowerCase().includes(term) || e.desc.toLowerCase().includes(term);
+    return matchCat && matchYear && matchTerm;
+  }).sort((a,b) => new Date(a.d) - new Date(b.d));
+
+  galleryTitle.textContent = activeCategory === 'all' ? 'All events' : catById(activeCategory).label;
+  galleryDesc.textContent = activeCategory === 'all' ? 'Browse everything, or narrow it down with the filters below.' : catById(activeCategory).desc;
+  resultsCount.textContent = `${filtered.length} event${filtered.length!==1?'s':''} found`;
+
+  eventGrid.innerHTML = '';
+  noResults.style.display = filtered.length ? 'none' : 'block';
+
+  filtered.forEach((e, i) => {
+    const cat = catById(e.c);
+    const card = document.createElement('div');
+    card.className = 'event-card';
+    card.innerHTML = `
+      <div class="event-cover" style="background:linear-gradient(135deg, ${cat.color}, ${cat.color}CC);">
+        <div class="event-badge">${cat.label}</div>
+        <span>${initials(e.t)}</span>
+      </div>
+      <div class="event-body">
+        <div class="event-date">${formatDate(e.d)}</div>
+        <h4>${e.t}</h4>
+        <p>${e.desc}</p>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(e, cat));
+    eventGrid.appendChild(card);
+    setTimeout(() => card.classList.add('show'), i * 25);
+  });
+}
+
+/* ---------- Modal ---------- */
+const modalOverlay = document.getElementById('modalOverlay');
+const modalCover = document.getElementById('modalCover');
+const modalCoverText = document.getElementById('modalCoverText');
+const modalTag = document.getElementById('modalTag');
+const modalTitle = document.getElementById('modalTitle');
+const modalDate = document.getElementById('modalDate');
+const modalDesc = document.getElementById('modalDesc');
+
+function openModal(e, cat){
+  modalCover.style.background = `linear-gradient(135deg, ${cat.color}, ${cat.color}CC)`;
+  modalCoverText.textContent = e.t;
+  modalTag.textContent = cat.label;
+  modalTitle.textContent = e.t;
+  modalDate.textContent = formatDate(e.d);
+  modalDesc.textContent = e.desc;
+  modalOverlay.classList.add('open');
+}
+document.getElementById('modalClose').addEventListener('click', () => modalOverlay.classList.remove('open'));
+modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') modalOverlay.classList.remove('open'); });
+
+/* ---------- Search ---------- */
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchTerm = e.target.value;
+  renderEvents();
+});
+
+/* ---------- Mobile menu ---------- */
+const toggle = document.getElementById('menuToggle');
+const navUl = document.querySelector('nav ul');
+toggle.addEventListener('click', () => {
+  const isOpen = navUl.style.display === 'flex';
+  navUl.style.display = isOpen ? 'none' : 'flex';
+  navUl.style.flexDirection = 'column';
+  navUl.style.position = 'absolute';
+  navUl.style.top = '64px';
+  navUl.style.right = '20px';
+  navUl.style.background = '#EEF4ED';
+  navUl.style.border = '1px solid rgba(11,35,69,0.35)';
+  navUl.style.padding = '20px';
+  navUl.style.gap = '16px';
+});
+
+/* ---------- Init ---------- */
+renderChips();
+renderEvents();
+</script>
+</body>
+</html>
