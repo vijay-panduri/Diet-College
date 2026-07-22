@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Dadi Institute of Engineering and Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2345; --steel:#134074; --paper:#EEF4ED; --paper-dim:#E2E9DE;
+    --brass:#C68B59; --red:#E53935; --red-dim:#FBEAEA; --slate:#2C3333;
+    --line: rgba(11,35,69,0.16); --line-strong: rgba(11,35,69,0.35);
+    --teal:#1B7A6E; --gold:#B8860B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--slate); font-family:'Inter',sans-serif; line-height:1.6;}
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif; color:var(--ink); font-weight:700; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  header{position:sticky; top:0; z-index:200; background:rgba(238,244,237,0.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:34px; height:34px; flex-shrink:0;}
+  .brand-text{font-family:'Space Grotesk'; font-weight:700; font-size:17px; color:var(--ink); line-height:1.1;}
+  .brand-text span{display:block; font-family:'JetBrains Mono'; font-weight:400; font-size:10px; letter-spacing:0.1em; color:var(--steel); text-transform:uppercase; margin-top:2px;}
+  nav ul{list-style:none; display:flex; gap:36px;}
+  nav a{font-size:14px; font-weight:500; color:var(--ink); position:relative; padding:4px 0;}
+  nav a.active{color:var(--red);}
+  nav a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--red); transition:width .25s ease;}
+  nav a:hover::after{width:100%;}
+  .nav-cta{background:var(--ink); color:var(--paper); padding:10px 20px; font-size:13px; font-weight:600; border-radius:2px;}
+  .nav-cta:hover{background:var(--steel);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer;}
+  .menu-toggle span{width:22px; height:2px; background:var(--ink);}
+
+  .breadcrumb{font-family:'JetBrains Mono'; font-size:12px; color:var(--steel); padding:24px 32px 0;}
+  .breadcrumb a:hover{color:var(--red);}
+  .breadcrumb span{color:var(--red); margin:0 6px;}
+
+  /* Contact hero */
+  .page-hero{
+    position:relative; padding:70px 32px 64px; overflow:hidden;
+    background:
+      linear-gradient(160deg, rgba(11,35,69,0.88) 0%, rgba(19,64,116,0.82) 55%, rgba(27,122,110,0.75) 100%),
+      radial-gradient(circle at 20% 20%, rgba(198,139,89,0.35), transparent 45%);
+    color:#fff;
+  }
+  .page-hero::before{content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size:40px 40px; z-index:0;}
+  .page-hero .inner{position:relative; z-index:1; max-width:1180px; margin:0 auto;}
+  .eyebrow{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass); font-weight:500; display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+  .eyebrow::before{content:""; width:28px; height:1px; background:var(--brass);}
+  .page-hero h1{font-size:clamp(34px,5vw,54px); line-height:1.05; margin-bottom:14px; color:#fff;}
+  .page-hero p{font-size:16px; max-width:600px; color:#D6E0EC;}
+  .hero-crumb{display:flex; align-items:center; gap:8px; margin-top:26px; font-size:13px; color:#B9C6DA;}
+  .hero-crumb a:hover{color:#fff;}
+  .hero-crumb .dot{width:5px; height:5px; border-radius:50%; background:var(--brass);}
+
+  section{padding:72px 32px;}
+  .section-tag{font-family:'JetBrains Mono'; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--red); margin-bottom:14px;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(26px,3.2vw,36px); margin-bottom:14px;}
+  .section-head p{color:var(--slate); font-size:15.5px;}
+
+  /* Top info strip: address + quick actions */
+  .info-strip{background:var(--ink); padding:0;}
+  .info-strip .wrap{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:1px; background:rgba(255,255,255,0.12); padding:1px; max-width:1180px;}
+  .info-tile{background:var(--ink); padding:30px 32px; display:flex; gap:16px; align-items:flex-start;}
+  .info-tile .ic{width:40px; height:40px; flex-shrink:0; border-radius:8px; display:flex; align-items:center; justify-content:center; background:rgba(198,139,89,0.18);}
+  .info-tile .ic svg{width:19px; height:19px;}
+  .info-tile h4{color:#fff; font-family:'Space Grotesk'; font-size:14px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:6px;}
+  .info-tile p{color:#B9C6DA; font-size:14px; margin:0;}
+  .info-tile a{color:#fff; font-weight:600;}
+  .info-tile a:hover{color:var(--brass);}
+
+  /* Leadership cards */
+  .lead-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .lead-card{
+    background:#fff; border:1px solid var(--line-strong); border-radius:6px; padding:30px 26px;
+    position:relative; overflow:hidden; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .lead-card::before{content:""; position:absolute; top:0; left:0; right:0; height:4px; background:var(--accent, var(--red));}
+  .lead-card:hover{transform:translateY(-5px); box-shadow:0 18px 32px rgba(11,35,69,0.14); border-color:var(--accent, var(--red));}
+  .lead-role{font-family:'JetBrains Mono'; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent, var(--red)); margin-bottom:12px; font-weight:600;}
+  .lead-name{font-size:18px; margin-bottom:4px; line-height:1.3;}
+  .lead-cred{font-size:12.5px; color:var(--steel); margin-bottom:16px; font-family:'JetBrains Mono';}
+  .lead-contact{border-top:1px dashed var(--line-strong); padding-top:14px; display:flex; flex-direction:column; gap:6px;}
+  .lead-contact .row{display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--slate);}
+  .lead-contact .row svg{width:14px; height:14px; flex-shrink:0; color:var(--accent, var(--red));}
+  .lead-contact a:hover{color:var(--accent, var(--red));}
+
+  .lead-card.c-chairman{--accent:var(--brass);}
+  .lead-card.c-principal{--accent:var(--steel);}
+  .lead-card.c-vp{--accent:var(--red);}
+  .lead-card.c-dean{--accent:var(--teal);}
+  .lead-card.c-adean{--accent:var(--gold);}
+  .lead-card.c-coe{--accent:var(--steel);}
+  .lead-card.c-tpo{--accent:var(--red);}
+
+  /* Directory table */
+  .directory{background:var(--paper-dim);}
+  .table-card{background:#fff; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; box-shadow:0 4px 18px rgba(11,35,69,0.05);}
+  .table-scroll{overflow-x:auto;}
+  table{width:100%; border-collapse:collapse; min-width:640px;}
+  thead tr{background:var(--ink);}
+  thead th{color:#fff; font-family:'JetBrains Mono'; font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; text-align:left; padding:16px 22px; font-weight:500;}
+  tbody tr{border-bottom:1px solid var(--line);}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:nth-child(even){background:var(--paper);}
+  tbody tr:hover{background:var(--red-dim);}
+  tbody td{padding:16px 22px; font-size:14px; vertical-align:top;}
+  td.dept{font-weight:600; color:var(--ink); font-family:'Space Grotesk';}
+  td.person{color:var(--slate);}
+  td.email a{color:var(--steel); font-weight:500;}
+  td.email a:hover{color:var(--red); text-decoration:underline;}
+  td.mobile{font-family:'JetBrains Mono'; color:var(--ink); white-space:nowrap;}
+  td.mobile a:hover{color:var(--red);}
+
+  /* Map + Enquiry */
+  .contact-split{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:stretch;}
+  .map-frame{border:1px solid var(--line-strong); border-radius:8px; overflow:hidden; min-height:420px;}
+  .map-frame iframe{width:100%; height:100%; min-height:420px; border:0; display:block;}
+
+  .enquiry-card{background:#fff; border:1px solid var(--line-strong); border-radius:8px; padding:36px 34px; box-shadow:0 4px 18px rgba(11,35,69,0.05);}
+  .enquiry-card h3{font-size:22px; margin-bottom:8px;}
+  .enquiry-card > p{font-size:14.5px; color:var(--slate); margin-bottom:26px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{font-size:12.5px; font-weight:600; color:var(--ink); font-family:'Space Grotesk';}
+  .field input, .field select, .field textarea{
+    border:1px solid var(--line-strong); border-radius:4px; padding:12px 14px; font-family:'Inter'; font-size:14px;
+    background:var(--paper); color:var(--slate); transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--steel); box-shadow:0 0 0 3px rgba(19,64,116,0.12); background:#fff;
+  }
+  .field textarea{resize:vertical; min-height:96px;}
+  .submit-btn{
+    width:100%; background:var(--red); color:#fff; border:none; padding:15px 20px; font-weight:700; font-size:14.5px;
+    border-radius:4px; cursor:pointer; margin-top:8px; transition:background .2s ease, transform .1s ease;
+    font-family:'Space Grotesk'; letter-spacing:0.02em;
+  }
+  .submit-btn:hover{background:#C62828;}
+  .submit-btn:active{transform:scale(.98);}
+  .form-note{font-size:12px; color:var(--steel); margin-top:12px; text-align:center;}
+
+  footer{padding:50px 32px 26px; background:var(--ink); border-top:1px solid var(--line); text-align:center;}
+  footer p{font-family:'JetBrains Mono'; font-size:11px; color:#9DB0C7;}
+
+  @media (max-width:960px){
+    .info-strip .wrap{grid-template-columns:1fr;}
+    .lead-grid{grid-template-columns:1fr 1fr;}
+    .contact-split{grid-template-columns:1fr;}
+    .map-frame{min-height:320px;}
+    .map-frame iframe{min-height:320px;}
+  }
+  @media (max-width:640px){
+    nav ul{display:none;}
+    .menu-toggle{display:flex;}
+    .nav-cta{display:none;}
+    .lead-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    table{min-width:560px;}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
+  :focus-visible{outline:2px solid var(--red); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="engineering-college.html">
+      <svg class="brand-mark" viewBox="0 0 34 34" fill="none">
+        <rect x="1" y="1" width="32" height="32" stroke="#0B2345" stroke-width="1.5"/>
+        <path d="M8 24V10L17 16L26 10V24" stroke="#E53935" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">DIET<span>Dadi Institute of Engineering and Technology</span></div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="engineering-college.html#departments">Departments</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="engineering-college.html#admissions">Admissions</a></li>
+        <li><a href="engineering-college.html#testimonials">Testimonials</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="engineering-college.html#admissions" class="nav-cta">Apply Now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="page-hero">
+  <div class="inner">
+    <div class="eyebrow">Get In Touch</div>
+    <h1>Contact Us</h1>
+    <p>Reach the right person the first time — leadership, departments, and admissions, all in one place.</p>
+    <div class="hero-crumb">
+      <a href="engineering-college.html">Home</a>
+      <span class="dot"></span>
+      <span>Contact Us</span>
+    </div>
+  </div>
+</section>
+
+<!-- Quick info strip -->
+<div class="info-strip">
+  <div class="wrap">
+    <div class="info-tile">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#C68B59" stroke-width="1.8"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+      <div>
+        <h4>Campus Address</h4>
+        <p>National Highway 16, Anakapalle,<br>Visakhapatnam – 531 002, A.P.</p>
+      </div>
+    </div>
+    <div class="info-tile">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#C68B59" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg></div>
+      <div>
+        <h4>Call Us</h4>
+        <p><a href="tel:+919963981111">+91 99639 81111</a><br><a href="tel:+919963694444">+91 99636 94444</a></p>
+      </div>
+    </div>
+    <div class="info-tile">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#C68B59" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg></div>
+      <div>
+        <h4>Email Us</h4>
+        <p><a href="mailto:info@diet.edu.in">info@diet.edu.in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Leadership -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Leadership Directory</div>
+      <h2>Meet the people who run the institute</h2>
+      <p>Direct lines to the chairman, principal, and the deans and officers who keep DIET running.</p>
+    </div>
+    <div class="lead-grid">
+
+      <div class="lead-card c-chairman">
+        <div class="lead-role">Chairman</div>
+        <div class="lead-name">Sri Dadi Ratnakar</div>
+        <div class="lead-cred">M.C.A.</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:chairman@diet.edu.in">chairman@diet.edu.in</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-principal">
+        <div class="lead-role">Principal</div>
+        <div class="lead-name">Dr. Rugada Vaikunta Rao</div>
+        <div class="lead-cred">B.Tech., M.Tech., Ph.D. — FIE, LMISTE, FISRD, FISME</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:principal@diet.edu.in">principal@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919963993229">+91 99639 93229</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-vp">
+        <div class="lead-role">Vice Principal</div>
+        <div class="lead-name">Dr. V. Venkata Phani Babu</div>
+        <div class="lead-cred">B.Tech., M.E., Ph.D.</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:viceprincipal@diet.edu.in">viceprincipal@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919963994042">+91 99639 94042</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-dean">
+        <div class="lead-role">Dean Administration</div>
+        <div class="lead-name">Dr. K. S. Eswara Rao</div>
+        <div class="lead-cred">M.Sc.(Tech), M.Phil., Ph.D.</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:deanadmin@diet.edu.in">deanadmin@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919247178372">+91 92471 78372</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-adean">
+        <div class="lead-role">Associate Dean Administration</div>
+        <div class="lead-name">M. Padmakar</div>
+        <div class="lead-cred">B.Tech., M.Tech. (Ph.D.)</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:ao@diet.edu.in">ao@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919963981111">+91 99639 81111</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-coe">
+        <div class="lead-role">Controller of Examinations</div>
+        <div class="lead-name">Dr. G. V. Sridhar</div>
+        <div class="lead-cred">B.E., M.E., Ph.D.</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:ce@diet.edu.in">ce@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919963994046">+91 99639 94046</a></div>
+        </div>
+      </div>
+
+      <div class="lead-card c-tpo">
+        <div class="lead-role">Training &amp; Placement Head</div>
+        <div class="lead-name">Mr. A. Krishna Nag</div>
+        <div class="lead-cred">B.Tech., M.E. (Ph.D.)</div>
+        <div class="lead-contact">
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg><a href="mailto:tpo@diet.edu.in">tpo@diet.edu.in</a></div>
+          <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2.1z"/></svg><a href="tel:+919963694444">+91 99636 94444</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Department directory -->
+<section class="directory">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Department Directory</div>
+      <h2>Find the right department contact</h2>
+      <p>Every department and administrative office, with a direct email and mobile number.</p>
+    </div>
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Department</th>
+              <th>Contact Person</th>
+              <th>Email</th>
+              <th>Mobile</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="dept">Official Mail</td><td class="person">PA to Principal</td><td class="email"><a href="mailto:info@diet.edu.in">info@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994055">99639 94055</a></td></tr>
+            <tr><td class="dept">Associate Dean Administration</td><td class="person">M. Padmakar</td><td class="email"><a href="mailto:ao@diet.edu.in">ao@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963981111">99639 81111</a></td></tr>
+            <tr><td class="dept">Public Relations Officer (PRO)</td><td class="person">Mr. V. Govinda Raju</td><td class="email"><a href="mailto:pro@diet.edu.in">pro@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994036">99639 94036</a></td></tr>
+            <tr><td class="dept">Examination Cell</td><td class="person">Mr. Muralidhar</td><td class="email"><a href="mailto:examcell@diet.edu.in">examcell@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994049">99639 94049</a></td></tr>
+            <tr><td class="dept">Department of EEE</td><td class="person">Dr. J. Ganesh Prasad Reddy</td><td class="email"><a href="mailto:hodeee@diet.edu.in">hodeee@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963694444">99636 94444</a></td></tr>
+            <tr><td class="dept">Department of ECE</td><td class="person">Dr. P. Poorna Priya</td><td class="email"><a href="mailto:hodece@diet.edu.in">hodece@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994043">99639 94043</a></td></tr>
+            <tr><td class="dept">Department of CSE</td><td class="person">Dr. Karimisetty Sujatha</td><td class="email"><a href="mailto:hodcse@diet.edu.in">hodcse@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963993228">99639 93228</a></td></tr>
+            <tr><td class="dept">Department of CIVIL</td><td class="person">Dr. V. Bhargavi</td><td class="email"><a href="mailto:hodcivil@diet.edu.in">hodcivil@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994864">99639 94864</a></td></tr>
+            <tr><td class="dept">Department of MBA</td><td class="person">Dr. P. B. Ram Kumar</td><td class="email"><a href="mailto:hodmba@diet.edu.in">hodmba@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994056">99639 94056</a></td></tr>
+            <tr><td class="dept">Department of Humanities</td><td class="person">Dr. P. Pavitra</td><td class="email"><a href="mailto:hodhumanities@diet.edu.in">hodhumanities@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994048">99639 94048</a></td></tr>
+            <tr><td class="dept">Department of CSDM</td><td class="person">Dr. A. S. L. K. Gopalamma</td><td class="email"><a href="mailto:hodcsdm@diet.edu.in">hodcsdm@diet.edu.in</a></td><td class="mobile"><a href="tel:+919963994052">99639 94052</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Map + Enquiry form -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-tag">Visit Or Write In</div>
+      <h2>Find us on the map, or send an enquiry</h2>
+    </div>
+    <div class="contact-split">
+      <div class="map-frame">
+        <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=National+Highway+16,+Anakapalle,+Visakhapatnam+531002&output=embed">
+        </iframe>
+      </div>
+
+      <div class="enquiry-card">
+        <h3>Enquiry Form</h3>
+        <p>Have a question about admissions, departments, or campus visits? Send it here and the right team will follow up.</p>
+        <form onsubmit="return false;">
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">Full Name</label>
+              <input id="fname" type="text" placeholder="Your full name" required>
+            </div>
+            <div class="field">
+              <label for="fphone">Phone Number</label>
+              <input id="fphone" type="tel" placeholder="+91 ​​​​​​​​​​​​​​​​​​ 9XXXXXXXXX" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label for="femail">Email Address</label>
+              <input id="femail" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label for="fdept">Enquiry About</label>
+              <select id="fdept">
+                <option>Admissions</option>
+                <option>Department of CSE</option>
+                <option>Department of ECE</option>
+                <option>Department of EEE</option>
+                <option>Department of CIVIL</option>
+                <option>Department of MBA</option>
+                <option>Department of Humanities</option>
+                <option>Department of CSDM</option>
+                <option>Training &amp; Placements</option>
+                <option>General</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field full">
+              <label for="fmsg">Message</label>
+              <textarea id="fmsg" placeholder="Tell us how we can help..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="submit-btn">Send Enquiry</button>
+          <p class="form-note">We usually respond within 1–2 working days.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Dadi Institute of Engineering and Technology — Contact page for educational demo purposes.</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById('menuToggle');
+  const navUl = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    const isOpen = navUl.style.display === 'flex';
+    navUl.style.display = isOpen ? 'none' : 'flex';
+    navUl.style.flexDirection = 'column';
+    navUl.style.position = 'absolute';
+    navUl.style.top = '64px';
+    navUl.style.right = '20px';
+    navUl.style.background = '#EEF4ED';
+    navUl.style.border = '1px solid rgba(11,35,69,0.35)';
+    navUl.style.padding = '20px';
+    navUl.style.gap = '16px';
+  });
+</script>
+</body>
+</html>
